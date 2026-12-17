@@ -179,10 +179,10 @@
     return c;
   }
   // Videos play inside the site, in a full-screen player with a big Back button.
-  function videoLink(id, text, main) {
+  function videoLink(id, text, main, title) {
     const a = el('a', 'vid' + (main ? ' main' : ''), '▶ ' + text);
     a.href = yt(id);
-    a.addEventListener('click', e => { e.preventDefault(); openVideo(id, text); });
+    a.addEventListener('click', e => { e.preventDefault(); openVideo(id, title || text); });
     return a;
   }
   function openVideo(id, title) {
@@ -360,7 +360,7 @@
       h.appendChild(el('span', 'amt', amt));
       const body = el('div');
       body.appendChild(el('p', null, how));
-      if (vid) body.appendChild(videoLink(vid, 'Watch how'));
+      if (vid) body.appendChild(videoLink(vid, 'Watch how', false, name));
       if (secs) { const t = makeTimer(secs, () => mark(true)); timers.push(t); body.appendChild(t); }
       li.append(tick, h, body);
       ul.appendChild(li);
