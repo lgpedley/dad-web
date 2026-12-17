@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe9dd">
+<title>Dad's Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <span class="brand">Dad's Daily</span>
+    <nav class="nav" aria-label="Sections">
+      <button data-page="today" aria-current="page">Today</button>
+      <button data-page="walk">Walk</button>
+      <button data-page="workouts">Workouts</button>
+      <button data-page="food">Food</button>
+      <button data-page="more">More</button>
+    </nav>
+    <span class="date"><span id="today-date"></span> <button class="acct-link" id="acct-link" data-page="account">Log in</button></span>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section id="page-today" class="page active">
+      <h1 class="headline" id="greeting">Good morning, Dad</h1>
+      <p class="lede"><span id="done-count">0</span> of <span id="total-count">6</span> done today. <em id="cheer"></em></p>
+      <div class="grid" id="goal-grid"></div>
+      <p class="note">Tap a card to check it off. Tap again to undo. Four or more is a good day.</p>
+
+      <h2 class="label">Today's workout</h2>
+      <div class="grid one" id="today-workout"></div>
+    </section>
+
+    <!-- WALK -->
+    <section id="page-walk" class="page">
+      <h1 class="headline">Walk</h1>
+      <p class="lede">Goal: <span id="walk-goal">10</span> minutes a day. <em><span id="walk-week-miles">0</span> miles this week.</em></p>
+
+      <div id="walk-idle">
+        <div class="row">
+          <button class="btn dark big" id="walk-outside">Start walk outside</button>
+          <button class="btn dark big" id="walk-tread">Start treadmill walk</button>
+        </div>
+        <p class="note">Outside walks use the phone's location to measure distance. Keep this page open while you walk.</p>
+      </div>
+      <div id="walk-live" hidden>
+        <p class="live-num"><span id="live-time">0:00</span></p>
+        <p class="lede" id="live-dist"></p>
+        <div class="row"><button class="btn dark big" id="walk-stop">Finish walk</button></div>
+      </div>
+      <form id="walk-finish" class="add-form" hidden>
+        <label for="finish-miles">How far? (miles)</label>
+        <input id="finish-miles" type="number" inputmode="decimal" min="0" max="20" step="0.01">
+        <p class="note" id="finish-note"></p>
+        <div class="row"><button class="btn dark" type="submit">Save walk</button><button class="btn" type="button" id="walk-discard">Don't save</button></div>
+      </form>
+
+      <h2 class="label">Places to walk</h2>
+      <p class="note">Turnaround spots near home. Tap one for walking directions. Walk facing traffic and wear something bright.</p>
+      <div class="grid" id="place-grid"></div>
+
+      <h2 class="label">Recent walks</h2>
+      <ul class="list" id="walk-log"></ul>
+      <details class="add-walk">
+        <summary>Add a walk by hand</summary>
+        <div class="row">
+          <input id="manual-mins" type="number" inputmode="numeric" min="1" max="300" placeholder="Minutes" aria-label="Minutes">
+          <input id="manual-miles" type="number" inputmode="decimal" min="0" max="20" step="0.01" placeholder="Miles" aria-label="Miles">
+          <button class="btn" id="manual-save">Add</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- WORKOUTS -->
+    <section id="page-workouts" class="page">
+      <div id="workout-list">
+        <h1 class="headline">Workouts</h1>
+        <p class="lede">Short and easy. Do one a day. <em>Each one takes 10 to 15 minutes.</em></p>
+        <div class="safety">Stand next to a counter or sturdy chair for standing moves. Wear the treadmill safety clip. Stop if you feel dizzy, short of breath, or have chest pain.</div>
+        <div class="grid" id="workout-grid"></div>
+      </div>
+      <div id="workout-detail" hidden></div>
+    </section>
+
+    <!-- FOOD -->
+    <section id="page-food" class="page">
+      <h1 class="headline">Food</h1>
+      <p class="lede">Tap any food for meal ideas. <em>Sweets stay. Just smaller ones.</em></p>
+
+      <h2 class="label">Foods Dad likes</h2>
+      <form id="food-form" class="add-form" autocomplete="off">
+        <label for="food-name">Add a food he likes</label>
+        <input id="food-name" type="text" maxlength="60" placeholder="e.g. Meatloaf, chili, eggs and bacon" required>
+        <div class="row">
+          <select id="food-type" aria-label="Meal">
+            <option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option><option>Sweet</option>
+          </select>
+          <button class="btn dark" type="submit">Add</button>
+        </div>
+      </form>
+      <div class="row">
+        <button class="btn" id="pick-food">Pick one for me</button>
+      </div>
+      <p class="note" id="food-msg" role="status"></p>
+      <div class="ideas" id="food-ideas" hidden></div>
+      <div class="grid" id="food-grid"></div>
+
+      <h2 class="label">Sweet swaps</h2>
+      <div class="grid" id="swap-grid"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="page-more" class="page">
+      <h1 class="headline">Progress</h1>
+      <p class="lede"><span id="streak">0</span> day streak. <em>Days with four or more goals done.</em></p>
+      <div class="week" id="week-grid"></div>
+
+      <h2 class="label">Weekly weigh-in</h2>
+      <div class="row">
+        <input id="weight-input" type="number" inputmode="decimal" min="50" max="600" step="0.1" aria-label="Weight in pounds" placeholder="Pounds">
+        <button class="btn dark" id="weight-save">Save</button>
+      </div>
+      <p class="note" id="weight-summary"></p>
+      <ul class="list" id="weight-log"></ul>
+      <p class="note">Same day each week, before breakfast. About a pound a week is a great pace.</p>
+
+      <h2 class="label">Questions for the doctor</h2>
+      <p class="note">General ideas only, not medical advice.</p>
+      <ul class="list checks" id="doc-questions"></ul>
+      <label for="doc-note">Other things to bring up</label>
+      <textarea id="doc-note" rows="4" placeholder="Falls, stiffness, sleep, mood..."></textarea>
+      <div class="row"><button class="btn" id="print-btn">Print</button></div>
+
+      <h2 class="label">Settings</h2>
+      <label for="name-input">Name at the top</label>
+      <div class="row">
+        <input id="name-input" type="text" maxlength="30">
+        <button class="btn" id="name-save">Save</button>
+      </div>
+      <div class="row"><button class="btn danger" id="reset-all">Clear data on this device</button></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="page-account" class="page">
+      <div id="acct-out">
+        <h1 class="headline">Log in</h1>
+        <p class="lede">Use one login for the family. <em>Everything Dad and you add shows up on both phones.</em></p>
+        <form id="login-form" class="add-form" autocomplete="on">
+          <label for="login-user">Username</label>
+          <input id="login-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          <label for="login-pass">Password</label>
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+          <p class="note" id="login-msg" role="status"></p>
+          <div class="row">
+            <button class="btn dark" type="submit" id="login-btn">Log in</button>
+            <button class="btn" type="button" id="signup-btn">Make a new account</button>
+          </div>
+          <p class="note">New account: pick a username (letters and numbers, at least 3) and a password of at least 6 characters.</p>
+        </form>
+      </div>
+      <div id="acct-in" hidden>
+        <h1 class="headline">Logged in</h1>
+        <p class="lede">As <strong id="acct-name"></strong>. <em id="sync-status">Saved.</em></p>
+        <p>Log in with the same username and password on Dad's phone and yours, and you'll both see the same foods, walks and checkmarks.</p>
+        <div class="row"><button class="btn" id="logout-btn">Log out</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="wordmark" aria-hidden="true">DAD'S DAILY</p>
+    <div class="foot-row">
+      <span>Not medical advice</span>
+      <span>Check with the doctor first</span>
+      <span id="foot-saved">Saved on this device</span>
+    </div>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

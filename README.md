@@ -1,13 +1,18 @@
-# Dad's Daily Plan
+# Dad's Daily
 
-A simple, big-text website to help with daily walks, Parkinson's-friendly movement, and smarter sweets.
+A simple, big-text website for Dad: daily goals, walks, easy Parkinson's-friendly workouts, foods he likes, and progress.
 
-- **Today**: six big check-off goals (walk, movement routine, medicine, water, protein breakfast, one smart sweet).
-- **Workouts**: six easy 10 to 15 minute workouts (chair, treadmill, counter balance, big moves, stretch, hands and voice), one scheduled per day, each move with reps and timers.
-- **Food**: a list of foods Dad likes (add, remove, "pick one for me", and a link to copy the list to his phone), plus sweet swaps.
-- **Progress**: day streak (4+ goals = a good day), last 7 days, weekly weight log.
-- **Helper**: printable doctor questions and tips for family.
+- **Today**: six big check-off goals and today's workout.
+- **Walk**: start a walk outside (the phone measures distance) or on the treadmill, a walk log with weekly miles, and turnaround spots near home.
+- **Workouts**: six easy 10 to 15 minute workouts. Every move has reps, a timer where needed, and a short how-to video.
+- **Food**: foods Dad likes. Tap one for meal ideas. Sweet swaps.
+- **More**: streak, last 7 days, weekly weigh-in, doctor questions, settings.
+- **Log in**: one family username and password. Dad's phone and Grace's phone share the same data.
 
-Everything is saved in the browser on that device. No accounts or server. Open `index.html`, or host the folder anywhere static (GitHub Pages works).
+## How it runs
 
-General wellness ideas only, not medical advice. Check with a doctor before starting new exercise.
+Cloudflare Worker (`wrangler.jsonc`). Static files are in `public/`. `src/worker.js` is the login/sync API, stored in a SQLite-backed Durable Object that Cloudflare creates on deploy. Pushing to `main` deploys.
+
+Local: `npx wrangler dev`.
+
+General wellness ideas only, not medical advice.

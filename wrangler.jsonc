@@ -1,0 +1,15 @@
+{
+  // Cloudflare Worker: serves the static site in ./public plus the login/sync API (src/worker.js)
+  "name": "dad-web",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  // One SQLite-backed Durable Object holds accounts and saved data. Created automatically on deploy.
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "Store" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
+}
