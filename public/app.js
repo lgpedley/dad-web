@@ -178,11 +178,31 @@
     c.append(tile, cap);
     return c;
   }
+  // Videos play inside the site, in a full-screen player with a big Back button.
   function videoLink(id, text, main) {
     const a = el('a', 'vid' + (main ? ' main' : ''), '▶ ' + text);
-    a.href = yt(id); a.target = '_blank'; a.rel = 'noopener';
+    a.href = yt(id);
+    a.addEventListener('click', e => { e.preventDefault(); openVideo(id, text); });
     return a;
   }
+  function openVideo(id, title) {
+    $('player-title').textContent = title;
+    $('player-frame').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    $('player-yt').href = yt(id);
+    $('player').hidden = false;
+    document.body.classList.add('playing');
+    history.pushState({ video: id }, '');
+    $('player-back').focus();
+  }
+  function closeVideo(fromHistory) {
+    if ($('player').hidden) return;
+    $('player-frame').src = 'about:blank';
+    $('player').hidden = true;
+    document.body.classList.remove('playing');
+    if (!fromHistory && history.state && history.state.video) history.back();
+  }
+  window.addEventListener('popstate', () => closeVideo(true));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
 
   // ---------- header ----------
   function renderHeader() {
@@ -454,7 +474,6 @@
       const c = card('a', 'c' + (i % 6), mins ? '📍' : '🚗', name, mins ? mins + ' min each way · ' + mi + ' mi' : 'Short drive', what);
       c.classList.add('place');
       c.href = 'https://www.google.com/maps/dir/?api=1&travelmode=' + (mins ? 'walking' : 'driving') + '&destination=' + encodeURIComponent(where + ', ' + PLACES_AREA);
-      c.target = '_blank'; c.rel = 'noopener';
       pg.appendChild(c);
     });
   }
@@ -759,6 +778,7 @@
     });
     if (name === 'workouts') closeWorkout(); else window.scrollTo(0, 0);
   }
+  $('player-back').addEventListener('click', () => closeVideo());
   document.querySelectorAll('.nav button, #acct-link').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
 
   function renderAll() {
