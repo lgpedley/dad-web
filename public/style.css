@@ -1,20 +1,22 @@
 :root {
-  --paper: #efe9dd;
-  --ink: #1f1d1a;
-  --muted: #4f4b44;
+  --paper: #f8efd8;
+  --ink: #1d1b19;
+  --muted: #4a4540;
   --rule: #1f1d1a26;
   --serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
   --display: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
-  --sage: #b7b89a;
-  --clay: #c98f6b;
-  --sand: #ddcba6;
-  --sky: #a8a99d;
-  --rose: #cfae98;
-  --olive: #8b8a5e;
-  --deep-olive: #4f5134;
-  --charcoal: #2b2925;
-  --cream: #f6f1e6;
-  --done: #4f5134;
+  --red: #e2452b;
+  --cobalt: #1f4fb0;
+  --green: #4f8f35;
+  --mustard: #f0b93a;
+  --pink: #f4a99d;
+  --sky: #8db9ea;
+  --charcoal: #1d1b19;
+  --cream: #fbf5e6;
+  --done: #4f8f35;
+  /* old names, mapped onto the brighter palette */
+  --sage: var(--green); --clay: var(--red); --sand: var(--mustard); --rose: var(--pink);
+  --olive: var(--green); --deep-olive: var(--cobalt);
 }
 * { box-sizing: border-box; }
 html { font-size: 20px; }
@@ -50,17 +52,19 @@ body {
   margin: 0 -1.2rem 1rem; padding: 1.6rem 1.2rem 1.2rem;
   background: var(--deep-olive); color: var(--cream);
 }
-#page-walk .headline { background: var(--clay); color: var(--charcoal); }
-#page-workouts .headline { background: var(--charcoal); color: var(--sand); }
-#page-food .headline { background: var(--sand); color: var(--charcoal); }
-#page-more .headline { background: var(--olive); color: var(--cream); }
-#page-account .headline { background: var(--charcoal); color: var(--cream); }
+#page-today .headline { background: transparent; color: var(--red); padding-left: 1.2rem; }
+#page-walk .headline { background: var(--green); color: var(--cream); }
+#page-workouts .headline { background: var(--cobalt); color: var(--cream); }
+#page-workouts #workout-detail .headline { background: var(--red); }
+#page-food .headline { background: var(--red); color: var(--cream); }
+#page-more .headline { background: var(--mustard); color: var(--charcoal); }
+#page-account .headline { background: var(--cobalt); color: var(--cream); }
 .lede { font-size: 1.15rem; margin: 0 0 1.4rem; }
 .lede em, .cap em { color: var(--muted); }
 .label {
   font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1;
   text-transform: uppercase; letter-spacing: .01em;
-  margin: 2.6rem 0 1rem; padding-top: .8rem; border-top: 3px solid var(--ink);
+  margin: 2.6rem 0 1rem; padding-top: .8rem; border-top: 4px solid var(--red);
 }
 .note { font-size: .9rem; color: var(--muted); margin: .6rem 0; }
 .safety { font-style: italic; border-left: 3px solid var(--ink); padding: .2rem 0 .2rem .9rem; margin-bottom: 1.6rem; max-width: 760px; }
@@ -86,11 +90,11 @@ body {
 .card:hover .tile, .card:focus-visible .tile { filter: brightness(.95); }
 .card.done .tile::after {
   content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
-  background: #4f5134dd; color: #fff; font-size: 4rem; font-family: system-ui, sans-serif;
+  background: #4f8f35e6; color: #fff; font-size: 4rem; font-family: system-ui, sans-serif;
 }
 .card.done .cap .t::after { content: " · done"; color: var(--done); }
-.c0 { background: var(--sage); } .c1 { background: var(--clay); } .c2 { background: var(--sky); }
-.c3 { background: var(--sand); } .c4 { background: var(--rose); } .c5 { background: var(--olive); }
+.c0 { background: var(--green); } .c1 { background: var(--red); } .c2 { background: var(--cobalt); }
+.c3 { background: var(--mustard); } .c4 { background: var(--pink); } .c5 { background: var(--sky); }
 
 /* buttons and inputs */
 .btn {
@@ -98,7 +102,7 @@ body {
   min-height: 60px; padding: .5rem 1.3rem; background: transparent; color: var(--ink);
   border: 2px solid var(--ink); border-radius: 0; cursor: pointer;
 }
-.btn.dark { background: var(--ink); color: var(--paper); }
+.btn.dark { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
 .btn.danger { border-color: #9b1c1c; color: #9b1c1c; }
 .row { display: flex; gap: .7rem; flex-wrap: wrap; margin: .6rem 0; max-width: 760px; }
 .row > * { flex: 1 1 9rem; }
@@ -146,7 +150,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .food.picked .tile { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 /* big wordmark footer, like the reference */
-.foot { margin: 3rem -1.2rem 0; padding: 0 1.2rem 1rem; background: var(--charcoal); color: var(--sand); }
+.foot { margin: 3rem -1.2rem 0; padding: 0 1.2rem 1rem; background: var(--red); color: var(--cream); }
 .wordmark { font-family: var(--display); font-size: clamp(3.4rem, 17vw, 13.5rem); line-height: 1; margin: 0; padding-top: 1.2rem; white-space: nowrap; text-align: center; }
 .foot-row { display: flex; justify-content: space-between; gap: .3rem 1rem; text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; flex-wrap: wrap; }
 
@@ -223,3 +227,23 @@ body.playing { overflow: hidden; }
 .facts .fact:nth-child(3n+2) { background: var(--clay); color: var(--charcoal); }
 .facts .fact:nth-child(3n+2) .fact-num, .facts .fact:nth-child(3n+2) .fact-src { color: var(--charcoal); }
 .facts .fact:nth-child(3n) { background: var(--charcoal); }
+
+/* brighter frame: cream page on a cobalt background, like the references */
+html { background: var(--cobalt); }
+body { background: var(--cobalt); }
+.frame { background: var(--paper); min-height: 100vh; }
+@media (min-width: 1240px) { .frame { margin: 1.5rem auto 0; } }
+.fact { background: var(--cobalt); color: #fff; }
+.fact-num, .fact-src { color: var(--mustard); }
+.facts .fact:nth-child(3n+2) { background: var(--red); color: #fff; }
+.facts .fact:nth-child(3n+2) .fact-num, .facts .fact:nth-child(3n+2) .fact-src { color: var(--cream); }
+.facts .fact:nth-child(3n) { background: var(--green); }
+.facts .fact:nth-child(3n) .fact-num, .facts .fact:nth-child(3n) .fact-src { color: var(--cream); }
+.day.good { background: var(--green); border-color: var(--green); color: #fff; }
+.nav button[aria-current="page"] { color: var(--red); border-bottom-color: var(--red); }
+.route .tile { aspect-ratio: 16 / 7; }
+.route .cap .t { font-size: 1rem; }
+.player { background: var(--cobalt); }
+.player .btn.dark { background: var(--cream); color: var(--cobalt); border-color: var(--cream); }
+.player .note, .player .note a { color: var(--cream); }
+.fact-src { text-decoration: underline; }

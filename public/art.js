@@ -37,7 +37,7 @@
     donut: dot(60, 60, 32, TAN, 5) + shape('M32 56Q34 30 60 28Q86 30 88 56Q86 66 78 62Q72 70 64 64Q56 72 48 64Q40 70 32 56Z', BROWN, 0) + dot(60, 56, 10, CR, 4) + line('M44 44L48 40M70 38L74 42M78 52L82 50M40 54L44 56', 3).replace(INK, CR),
     shake: shape('M42 34H78L72 98H48Z', CR, 5) + shape('M40 34Q42 18 60 18Q78 18 80 34Z', BROWN) + line('M64 18L74 4', 5) + line('M44 52H76M46 70H74', 3).replace(INK, CLAY),
     hand: rect(41, 26, 10, 38, 5, CR, 4) + rect(52, 18, 10, 44, 5, CR, 4) + rect(63, 22, 10, 40, 5, CR, 4) + rect(74, 32, 9, 32, 4.5, CR, 4) + `<g transform="rotate(-40 40 70)">${rect(18, 64, 32, 11, 5.5, CR, 4)}</g>` + rect(38, 54, 46, 44, 14, CR, 4),
-    pin: shape('M60 102C46 82 34 68 34 50A26 26 0 0 1 86 50C86 68 74 82 60 102Z', CLAY, 5) + dot(60, 50, 10, CR, 4),
+    pin: shape('M60 102C46 82 34 68 34 50A26 26 0 0 1 86 50C86 68 74 82 60 102Z', '#fff', 5) + dot(60, 50, 10, INK),
     car: shape('M18 76V64Q18 58 26 56L38 54L48 38Q52 34 58 34H78Q84 34 88 40L96 54Q104 56 104 64V76Z', CLAY, 5) + shape('M52 40H66V54H44Z', CR, 3) + shape('M70 40H82L90 54H70Z', CR, 3) + dot(38, 78, 10, INK) + dot(38, 78, 4, CR) + dot(84, 78, 10, INK) + dot(84, 78, 4, CR),
     bulb: shape('M60 16A26 26 0 0 1 76 62Q72 68 72 76H48Q48 68 44 62A26 26 0 0 1 60 16Z', GOLD, 5) + rect(48, 78, 24, 8, 3, CR, 4) + rect(50, 88, 20, 8, 3, CR, 4) + line('M60 76V54L52 46M60 54L68 46', 3)
   };

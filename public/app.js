@@ -79,7 +79,7 @@
   // Street-corner turnaround points, measured along the streets at an easy 2.5 mph.
   // Only landmark names go here, never the home address.
   const PLACES = [
-    ['37th St corner', 4, 0.16, 'Down 115th Ave SE to 37th St SE and back. Do it twice for a 15 minute walk.', '115th Ave SE & 37th St SE'],
+    ['37th St corner', 4, 0.16, 'Down 115th Ave SE to the 37th St SE corner, then back.', '115th Ave SE & 37th St SE'],
     ['West on 37th', 8, 0.35, 'Along 37th St SE to the 113th Ave SE corner, then turn around.', '113th Ave SE & 37th St SE'],
     ['North to 31st', 9, 0.36, 'Up 115th Ave SE to the 31st St SE corner, then back.', '115th Ave SE & 31st St SE'],
     ['South to 42nd', 10, 0.42, 'Down 115th Ave SE to 42nd Pl SE, then back.', '115th Ave SE & 42nd Pl SE'],
@@ -147,9 +147,14 @@
   // ---------- storage ----------
   const KEY = 'dadPlan.v1';
   const AUTH_KEY = 'dadPlan.auth';
-  const DEFAULTS = () => ({ days: {}, weights: [], walkWeek: 1, name: 'Dad', foods: [], moveChecks: {}, walks: [] });
+  const DEFAULTS = () => ({ days: {}, weights: [], walkAdjust: 0, walkStart: '', name: 'Dad', foods: [], moveChecks: {}, walks: [] });
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   let state = Object.assign(DEFAULTS(), load());
+  function migrate() {
+    if (state.walkWeek) { state.walkAdjust = (state.walkAdjust || 0) + state.walkWeek - 1; delete state.walkWeek; }
+    if (typeof state.walkAdjust !== 'number') state.walkAdjust = 0;
+  }
+  migrate();
   let auth = (() => { try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (e) { return null; } })();
   const writeLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ } };
   const save = () => { writeLocal(); if (auth) { state.dirty = true; writeLocal(); schedulePush(); } };
@@ -162,7 +167,11 @@
   const GOOD_DAY = 4;
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const walkMinutes = () => Math.min(10 + (state.walkWeek - 1) * 5, 40); // 10, 15, 20 ... 40
+  // The walk goal goes up 5 minutes every week on its own (10, 15, 20 ... up to 40),
+  // counted from the first day the site was used. "Shorter"/"Longer" nudge it.
+  const DAY_MS = 864e5;
+  const walkWeekNum = () => state.walkStart ? Math.max(0, Math.floor((new Date(todayKey() + 'T12:00') - new Date(state.walkStart + 'T12:00')) / (7 * DAY_MS))) : 0;
+  const walkMinutes = () => Math.max(10, Math.min(40, 10 + 5 * (walkWeekNum() + state.walkAdjust)));
   const todaysWorkout = () => WORKOUTS.find(w => w.id === SCHEDULE[new Date().getDay()]);
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -326,11 +335,11 @@
       const r = el('div', 'row');
       const easier = el('button', 'btn', 'Make it shorter');
       const harder = el('button', 'btn', 'Make it longer');
-      const change = delta => { state.walkWeek += delta; save(); openWorkout(id); renderToday(); renderWorkoutGrid(); renderWalk(); };
-      easier.addEventListener('click', () => { if (state.walkWeek > 1) change(-1); });
+      const change = delta => { state.walkAdjust += delta; save(); openWorkout(id); renderToday(); renderWorkoutGrid(); renderWalk(); };
+      easier.addEventListener('click', () => { if (walkMinutes() > 10) change(-1); });
       harder.addEventListener('click', () => { if (walkMinutes() < 40) change(1); });
       r.append(easier, harder);
-      d.appendChild(el('p', 'note', 'Add 5 minutes each week when it feels easy, up to 40.'));
+      d.appendChild(el('p', 'note', 'The goal goes up 5 minutes every week on its own, up to 40. Too much or too easy? Change it here.'));
       d.appendChild(r);
     }
 
@@ -451,8 +460,28 @@
     $('walk-live').hidden = true; $('walk-finish').hidden = true; $('walk-idle').hidden = false;
   }
 
+  // This week's route: rotates every week through the nearby spots that fit the goal.
+  function routeOfWeek() {
+    const walkable = PLACES.filter(p => p[1]);
+    if (!walkable.length) return null;
+    const goal = walkMinutes();
+    const isoWeek = Math.floor((Date.now() / DAY_MS + 3) / 7); // changes every Monday-ish, same for everyone
+    const p = walkable[isoWeek % walkable.length];
+    const laps = Math.max(1, Math.round(goal / (p[1] * 2)));
+    return { place: p, laps, mins: laps * p[1] * 2, miles: +(laps * p[2] * 2).toFixed(2) };
+  }
   function renderWalk() {
     $('walk-goal').textContent = walkMinutes();
+    $('walk-weeknum').textContent = walkWeekNum() + 1;
+    const r = routeOfWeek(), box = $('walk-route');
+    box.innerHTML = '';
+    if (r) {
+      const [name, , , what, where] = r.place;
+      const c = card('a', 'c2', 'pin', "This week's walk: " + name, r.laps > 1 ? 'There and back ' + r.laps + ' times, about ' + r.mins + ' minutes' : 'There and back, about ' + r.mins + ' minutes', what + ' About ' + r.miles + ' miles in all. A new route every week.');
+      c.classList.add('place', 'route');
+      c.href = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + encodeURIComponent(where + ', ' + PLACES_AREA);
+      box.appendChild(c);
+    }
     const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 6);
     const wk = state.walks.filter(w => w.date >= dayKey(weekAgo)).reduce((a, w) => a + (w.miles || 0), 0);
     $('walk-week-miles').textContent = fmtMiles(wk);
@@ -677,7 +706,7 @@
   }
 
   // ---------- account + sync ----------
-  const SYNC_FIELDS = ['days', 'weights', 'walkWeek', 'name', 'foods', 'moveChecks', 'walks'];
+  const SYNC_FIELDS = ['days', 'weights', 'walkAdjust', 'walkStart', 'name', 'foods', 'moveChecks', 'walks'];
   const payload = () => { const o = {}; SYNC_FIELDS.forEach(k => { o[k] = state[k]; }); return o; };
 
   // Combine this device's data with the account's the first time you log in here.
@@ -689,7 +718,7 @@
     b.foods.forEach(f => { if (!out.foods.some(x => x.name.toLowerCase() === f.name.toLowerCase())) out.foods.push(f); });
     b.walks.forEach(w => { if (!out.walks.some(x => x.id === w.id)) out.walks.push(w); });
     b.weights.forEach(w => { if (!out.weights.some(x => x.date === w.date)) out.weights.push(w); });
-    out.walkWeek = Math.max(out.walkWeek, b.walkWeek);
+    if (b.walkStart && (!out.walkStart || b.walkStart < out.walkStart)) out.walkStart = b.walkStart;
     return out;
   }
 
@@ -725,6 +754,7 @@
       const r = await api('data', 'GET');
       if (r.data && r.savedAt > (state.syncedAt || 0) && !state.dirty) {
         state = Object.assign(DEFAULTS(), r.data, { syncedAt: r.savedAt, dirty: false });
+        migrate(); if (!state.walkStart) state.walkStart = todayKey();
         writeLocal(); renderAll();
       }
       setSync('Saved.');
@@ -741,6 +771,7 @@
       auth = { token: r.token, username: r.username };
       localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
       state = Object.assign(merge(r.data || {}, payload()), { syncedAt: r.savedAt || 0 });
+      migrate();
       $('login-pass').value = ''; msg.textContent = '';
       save(); renderAll(); showPage('today');
     } catch (e) {
@@ -799,6 +830,7 @@
   });
   setInterval(refreshIfNewDay, 60000);
 
+  if (!state.walkStart) { state.walkStart = todayKey(); save(); }
   renderHeader();
   renderWorkoutGrid();
   setupWalk();
