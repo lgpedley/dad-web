@@ -32,6 +32,9 @@
       <div class="grid" id="goal-grid"></div>
       <p class="note">Tap a card to check it off. Tap again to undo. Four or more is a good day.</p>
 
+      <h2 class="label">Did you know?</h2>
+      <div id="today-fact"></div>
+
       <h2 class="label">Today's workout</h2>
       <div class="grid one" id="today-workout"></div>
     </section>
@@ -129,12 +132,9 @@
       <ul class="list" id="weight-log"></ul>
       <p class="note">Same day each week, before breakfast. About a pound a week is a great pace.</p>
 
-      <h2 class="label">Questions for the doctor</h2>
-      <p class="note">General ideas only, not medical advice.</p>
-      <ul class="list checks" id="doc-questions"></ul>
-      <label for="doc-note">Other things to bring up</label>
-      <textarea id="doc-note" rows="4" placeholder="Falls, stiffness, sleep, mood..."></textarea>
-      <div class="row"><button class="btn" id="print-btn">Print</button></div>
+      <h2 class="label">Why moving matters</h2>
+      <p class="note">What studies have found about exercise and Parkinson's. It may help slow symptoms. It is not a cure.</p>
+      <div class="facts" id="fact-list"></div>
 
       <h2 class="label">Settings</h2>
       <label for="name-input">Name at the top</label>
@@ -191,6 +191,7 @@
   </div>
   <p class="note">Video won't play? <a id="player-yt" href="#">Open it on YouTube</a>, then use your browser's back arrow to come back.</p>
 </div>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

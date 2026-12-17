@@ -4,18 +4,18 @@
   'use strict';
 
   const GOALS = [
-    { id: 'walk', icon: '🚶', title: 'Walk', hint: 'Outside or treadmill' },
-    { id: 'move', icon: '💪', title: "Today's workout", hint: '10 to 15 minutes' },
-    { id: 'meds', icon: '💊', title: 'Medicine', hint: 'Every dose on time' },
-    { id: 'water', icon: '💧', title: 'Water', hint: '6 glasses' },
-    { id: 'protein', icon: '🍳', title: 'Protein breakfast', hint: 'Eggs, yogurt, sausage' },
-    { id: 'sweet', icon: '🍫', title: 'One sweet', hint: 'One portion, after a meal' }
+    { id: 'walk', icon: 'walk', title: 'Walk', hint: 'Outside or treadmill' },
+    { id: 'move', icon: 'dumbbell', title: "Today's workout", hint: '10 to 15 minutes' },
+    { id: 'meds', icon: 'pill', title: 'Medicine', hint: 'Every dose on time' },
+    { id: 'water', icon: 'water', title: 'Water', hint: '6 glasses' },
+    { id: 'protein', icon: 'pan', title: 'Protein breakfast', hint: 'Eggs, yogurt, sausage' },
+    { id: 'sweet', icon: 'cookie', title: 'One sweet', hint: 'One portion, after a meal' }
   ];
 
   // Each move: [name, amount, how to do it, timer seconds (optional), YouTube video id (optional)].
   // Videos are short how-to clips from physical therapists and health systems, checked by hand.
   const WORKOUTS = [
-    { id: 'chair', icon: '🪑', title: 'Chair Workout', sub: 'All sitting down', mins: 10,
+    { id: 'chair', icon: 'chair', title: 'Chair Workout', sub: 'All sitting down', mins: 10,
       video: ['AZV3_NfcpVs', "Follow along: Sit 'n' Fit (Parkinson's Foundation, 14 min)"], moves: [
       ['Seated march', '1 minute', 'Sit tall at the front of a sturdy chair. March your feet, lifting knees high. Swing your arms.', 60, 'xxf93bq9-vA'],
       ['Arm circles', '10 forward, 10 back', 'Arms straight out to the sides. Make big slow circles.', 0, '5R2aFtejVlE'],
@@ -25,7 +25,7 @@
       ['Shoulder rolls', '10 times', 'Roll shoulders up, back and down. Big and slow.', 0, 'XbzY45Z5DE8'],
       ['Deep breaths', '5 breaths', 'Breathe in through your nose for 4, out through your mouth for 6.', 0, 'qhcBjSirMss']
     ] },
-    { id: 'walk', icon: '🚶', title: 'Treadmill Walk', sub: 'Easy pace, big steps', mins: 0,
+    { id: 'walk', icon: 'treadmill', title: 'Treadmill Walk', sub: 'Easy pace, big steps', mins: 0,
       video: ['jkJkmy8IHXU', 'How to walk on a treadmill (2 min)'], moves: [
       ['Clip on', 'Before you start', 'Attach the safety clip to your shirt. Hold the handrails to start.', 0, 'jkJkmy8IHXU'],
       ['Warm up', '3 minutes', 'Slow and easy, around 1.5 mph.', 180],
@@ -33,7 +33,7 @@
       ['Cool down', '2 minutes', 'Slow back down to 1.5 mph.', 120],
       ['Calf stretch', '20 seconds each leg', 'Off the treadmill, hands on the wall, one foot back, heel down.', 40, 'tUA4MO1kXV8']
     ] },
-    { id: 'balance', icon: '⚖️', title: 'Counter Balance', sub: 'Hold the kitchen counter', mins: 10,
+    { id: 'balance', icon: 'balance', title: 'Counter Balance', sub: 'Hold the kitchen counter', mins: 10,
       video: ['uOljoOvycuo', "Follow along: Balance (Parkinson's Foundation, 14 min)"], moves: [
       ['Heel raises', '10 times', 'Hands on the counter. Rise up on your toes, then lower slowly.', 0, 'MW2WG5l-fYE'],
       ['Toe raises', '10 times', 'Rock back on your heels, lifting your toes. Then lower.', 0, 'jbh9Wzt2Lfk'],
@@ -43,7 +43,7 @@
       ['One leg stand', '10 seconds each leg', 'Hold the counter with both hands. Lift one foot just off the floor.', 20, '4s-FOz95u5E'],
       ['March in place', '1 minute', 'Knees up high, one hand on the counter.', 60, 'XIhqeDe4TLE']
     ] },
-    { id: 'big', icon: '🙌', title: 'Big Moves', sub: 'Think BIG with every move', mins: 10,
+    { id: 'big', icon: 'big', title: 'Big Moves', sub: 'Think BIG with every move', mins: 10,
       video: ['2dS90O_cVGM', "Big movement exercises for Parkinson's (3 min)"], moves: [
       ['Big step and reach', '8 each side', 'Take a big step forward and reach both arms forward at shoulder height. Step back.', 0, '2dS90O_cVGM'],
       ['Big side steps', '8 each way', 'Step wide to the side and open your arms wide. Bring feet back together.', 0, 'arUBoAxSLVA'],
@@ -52,7 +52,7 @@
       ['Wall push ups', '10 times', 'Hands on the wall at shoulder height. Bend elbows toward the wall, push back.', 0, 'wIPJvBQs7RA'],
       ['Count out loud', 'During every move', 'Count in a big, loud voice. It keeps the rhythm and the voice strong.']
     ] },
-    { id: 'stretch', icon: '🧘', title: 'Stretch & Posture', sub: 'Stand taller', mins: 10,
+    { id: 'stretch', icon: 'stretch', title: 'Stretch & Posture', sub: 'Stand taller', mins: 10,
       video: ['effXAxgxXb0', "Posture exercises for Parkinson's (6 min)"], moves: [
       ['Wall stand', '30 seconds', 'Back, shoulders and head against a wall. Stand tall. Breathe.', 30, 'Tv7ZH2iFEpI'],
       ['Chin tucks', '10 times', 'Against the wall, gently pull your chin back like making a double chin. Hold 2 seconds.', 0, '7rnlAVhAK-8'],
@@ -61,7 +61,7 @@
       ['Seated hamstring', '20 seconds each leg', 'Sit at the edge of a chair, one leg straight out, heel down. Lean forward gently.', 40, 'u55F2jOzBVI'],
       ['Trunk twist', '5 each side', 'Sitting tall, arms crossed, turn your upper body slowly left, then right.', 0, 'fBQ1nMmf3b0']
     ] },
-    { id: 'hands', icon: '✋', title: 'Hands & Voice', sub: 'Fingers and a strong voice', mins: 10,
+    { id: 'hands', icon: 'hand', title: 'Hands & Voice', sub: 'Fingers and a strong voice', mins: 10,
       video: ['au67q96Xmhs', "Hand exercises for Parkinson's (6 min)"], moves: [
       ['Finger taps', '10 rounds each hand', 'Touch your thumb to each fingertip, one by one, crisp and big.', 0, 'au67q96Xmhs'],
       ['Starfish and fist', '10 times each hand', 'Open your hand wide like a starfish. Then make a tight fist.', 0, 'Glj2ozTzVe4'],
@@ -88,17 +88,17 @@
   const PLACES_AREA = 'Snohomish, WA';
 
   const SWAPS = [
-    ['🍨', 'Big bowl of ice cream', 'One ice cream bar'],
-    ['🍫', 'Full-size candy bar', 'Two fun-size bars'],
-    ['🥤', 'Regular soda', 'Diet soda or flavored seltzer'],
-    ['🧋', 'Sweet tea', 'Half sweet, half unsweet'],
-    ['🍪', 'A sleeve of cookies', 'Two cookies and a glass of milk'],
-    ['🍩', 'Donut for breakfast', 'Eggs first, small sweet after lunch'],
-    ['📺', 'Candy during TV', 'Popcorn or sugar-free gum'],
-    ['🥛', 'Milkshake', 'Chocolate protein shake']
+    ['icecream', 'Big bowl of ice cream', 'One ice cream bar'],
+    ['candy', 'Full-size candy bar', 'Two fun-size bars'],
+    ['soda', 'Regular soda', 'Diet soda or flavored seltzer'],
+    ['tea', 'Sweet tea', 'Half sweet, half unsweet'],
+    ['milk', 'A sleeve of cookies', 'Two cookies and a glass of milk'],
+    ['donut', 'Donut for breakfast', 'Eggs first, small sweet after lunch'],
+    ['popcorn', 'Candy during TV', 'Popcorn or sugar-free gum'],
+    ['shake', 'Milkshake', 'Chocolate protein shake']
   ];
 
-  const FOOD_TYPES = { Breakfast: ['🍳', 'c3'], Lunch: ['🥪', 'c0'], Dinner: ['🍽️', 'c1'], Snack: ['🥨', 'c2'], Sweet: ['🍪', 'c4'] };
+  const FOOD_TYPES = { Breakfast: ['pan', 'c3'], Lunch: ['sandwich', 'c0'], Dinner: ['plate', 'c1'], Snack: ['popcorn', 'c2'], Sweet: ['cookie', 'c4'] };
 
   // Meal ideas, matched by words in the foods Dad likes. Each idea: [name, meal type].
   const IDEAS = [
@@ -133,21 +133,21 @@
     Sweet: [['Ice cream bar', 'Sweet'], ['Chocolate pudding cup', 'Sweet'], ['Two cookies and a glass of milk', 'Sweet']]
   };
 
-  const DOC_QUESTIONS = [
-    'Is it safe for me to walk on the treadmill, and how hard should I push?',
-    'Should I see a physical therapist for Parkinson\'s exercise or balance?',
-    'Should I see a speech therapist to keep my voice strong?',
-    'Do I need to time protein meals around my Parkinson\'s medicine?',
-    'Is my weight affecting my blood pressure, blood sugar, or joints?',
-    'Can I see a dietitian to help with weight loss?',
-    'Are any of my medicines making me gain weight or feel dizzy when I stand?',
-    'What should I do if I fall?'
+  // Short, sourced facts on how exercise may help slow Parkinson's symptoms. Not a cure.
+  // [big number, what it means, source name, source link]
+  const FACTS = [
+    ['2.5 hrs', 'People with Parkinson\'s who exercised at least 2.5 hours a week (about 20 minutes a day) had a slower decline in quality of life.', 'Parkinson\'s Foundation, Parkinson\'s Outcomes Project', 'https://www.parkinson.org/living-with-parkinsons/treatment/exercise'],
+    ['5 years', 'In a study of 237 people with Parkinson\'s, those who kept up about 4 hours a week of exercise like walking had slower decline in balance and walking 5 years later. Sticking with it mattered more than how fit they were at the start.', 'American Academy of Neurology, 2022', 'https://www.aan.com/PressRoom/Home/PressRelease/4946'],
+    ['Steady', 'In a 6-month study of 128 people recently diagnosed, brisk treadmill exercise (heart pumping hard) kept motor symptoms from getting worse, while the group that did not exercise more got worse.', 'JAMA Neurology, 2018 (SPARK study)', 'https://michaeljfox.org/news/high-intensity-treadmill-exercise-may-slow-parkinsons-progression'],
+    ['67%', 'Tai chi twice a week for 6 months led to 67% fewer falls than stretching, plus better balance and longer steps.', 'New England Journal of Medicine, 2012 (via NIH)', 'https://www.nih.gov/node/5776'],
+    ['6 months', 'Exercise programs that lasted longer than 6 months gave real gains in balance and mobility, no matter how hard the workouts were. Easy counts if you keep doing it.', 'Parkinson\'s Foundation', 'https://www.parkinson.org/living-with-parkinsons/treatment/exercise'],
+    ['2x a week', 'Twice-a-week tango dance classes helped people with Parkinson\'s improve their movement, balance and walking speed.', 'Parkinson\'s Foundation', 'https://www.parkinson.org/living-with-parkinsons/treatment/exercise']
   ];
 
   // ---------- storage ----------
   const KEY = 'dadPlan.v1';
   const AUTH_KEY = 'dadPlan.auth';
-  const DEFAULTS = () => ({ days: {}, weights: [], walkWeek: 1, name: 'Dad', docChecks: {}, docNote: '', foods: [], moveChecks: {}, walks: [] });
+  const DEFAULTS = () => ({ days: {}, weights: [], walkWeek: 1, name: 'Dad', foods: [], moveChecks: {}, walks: [] });
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   let state = Object.assign(DEFAULTS(), load());
   let auth = (() => { try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (e) { return null; } })();
@@ -169,8 +169,9 @@
   // A photo-style card: colored tile with a big emoji, caption underneath.
   function card(tag, color, icon, title, italic, meta) {
     const c = el(tag, 'card');
-    const tile = el('span', 'tile ' + color, icon);
+    const tile = el('span', 'tile ' + color);
     tile.setAttribute('aria-hidden', 'true');
+    tile.innerHTML = window.art(icon, color.charCodeAt(1));
     const cap = el('span', 'cap');
     cap.appendChild(el('span', 't', title));
     if (italic) cap.appendChild(el('em', null, italic));
@@ -471,7 +472,7 @@
     pg.innerHTML = '';
     if (!PLACES.length) { pg.appendChild(el('p', 'note', 'Walking spots near home are coming soon.')); return; }
     PLACES.forEach(([name, mins, mi, what, where], i) => {
-      const c = card('a', 'c' + (i % 6), mins ? '📍' : '🚗', name, mins ? mins + ' min each way · ' + mi + ' mi' : 'Short drive', what);
+      const c = card('a', 'c' + (i % 6), mins ? 'pin' : 'car', name, mins ? mins + ' min each way · ' + mi + ' mi' : 'Short drive', what);
       c.classList.add('place');
       c.href = 'https://www.google.com/maps/dir/?api=1&travelmode=' + (mins ? 'walking' : 'driving') + '&destination=' + encodeURIComponent(where + ', ' + PLACES_AREA);
       pg.appendChild(c);
@@ -647,33 +648,36 @@
     });
   }
 
-  // ---------- helper ----------
+  // ---------- facts + settings ----------
+  function factCard(f) {
+    const box = el('div', 'fact');
+    box.appendChild(el('p', 'fact-num', f[0]));
+    box.appendChild(el('p', 'fact-text', f[1]));
+    const src = el('a', 'fact-src', 'Source: ' + f[2]);
+    src.href = f[3];
+    box.appendChild(src);
+    return box;
+  }
+  function renderFacts() {
+    const daily = new Date(); const n = Math.floor((daily - new Date(daily.getFullYear(), 0, 0)) / 864e5);
+    const t = $('today-fact'); t.innerHTML = ''; t.appendChild(factCard(FACTS[n % FACTS.length]));
+    const all = $('fact-list'); all.innerHTML = ''; FACTS.forEach(f => all.appendChild(factCard(f)));
+  }
   function renderHelp() {
-    document.querySelectorAll('#doc-questions input').forEach((cb, i) => { cb.checked = !!state.docChecks[i]; });
-    if (document.activeElement !== $('doc-note')) $('doc-note').value = state.docNote;
     $('name-input').value = state.name;
   }
   function setupHelp() {
-    const ul = $('doc-questions');
-    DOC_QUESTIONS.forEach((q, i) => {
-      const li = el('li'), lab = el('label'), cb = el('input');
-      cb.type = 'checkbox';
-      cb.addEventListener('change', () => { state.docChecks[i] = cb.checked; save(); });
-      lab.append(cb, el('span', null, q));
-      li.appendChild(lab); ul.appendChild(li);
-    });
-    $('doc-note').addEventListener('input', e => { state.docNote = e.target.value; save(); });
-    $('print-btn').addEventListener('click', () => window.print());
     $('name-save').addEventListener('click', () => { state.name = $('name-input').value.trim() || 'Dad'; save(); renderHeader(); });
     $('reset-all').addEventListener('click', () => {
-      if (!window.confirm('Clear all checkmarks, foods, walks, weights and notes saved on this device?' + (auth ? ' (Your account keeps its copy.)' : ''))) return;
+      if (!window.confirm('Clear all checkmarks, foods, walks and weights saved on this device?' + (auth ? ' (Your account keeps its copy.)' : ''))) return;
       localStorage.removeItem(KEY); localStorage.removeItem(LIVE_KEY); location.reload();
     });
+    renderFacts();
     renderHelp();
   }
 
   // ---------- account + sync ----------
-  const SYNC_FIELDS = ['days', 'weights', 'walkWeek', 'name', 'docChecks', 'docNote', 'foods', 'moveChecks', 'walks'];
+  const SYNC_FIELDS = ['days', 'weights', 'walkWeek', 'name', 'foods', 'moveChecks', 'walks'];
   const payload = () => { const o = {}; SYNC_FIELDS.forEach(k => { o[k] = state[k]; }); return o; };
 
   // Combine this device's data with the account's the first time you log in here.
@@ -685,8 +689,6 @@
     b.foods.forEach(f => { if (!out.foods.some(x => x.name.toLowerCase() === f.name.toLowerCase())) out.foods.push(f); });
     b.walks.forEach(w => { if (!out.walks.some(x => x.id === w.id)) out.walks.push(w); });
     b.weights.forEach(w => { if (!out.weights.some(x => x.date === w.date)) out.weights.push(w); });
-    Object.keys(b.docChecks).forEach(k => { out.docChecks[k] = out.docChecks[k] || b.docChecks[k]; });
-    if (!out.docNote) out.docNote = b.docNote;
     out.walkWeek = Math.max(out.walkWeek, b.walkWeek);
     return out;
   }
@@ -782,7 +784,7 @@
   document.querySelectorAll('.nav button, #acct-link').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
 
   function renderAll() {
-    renderHeader(); renderToday(); renderWorkoutGrid(); renderWalk(); renderFoods(); renderProgress(); renderHelp(); renderAccount();
+    renderHeader(); renderToday(); renderWorkoutGrid(); renderWalk(); renderFoods(); renderProgress(); renderHelp(); renderFacts(); renderAccount();
   }
 
   // Refresh when the day changes (left open overnight) or the tab comes back.

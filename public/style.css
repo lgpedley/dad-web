@@ -211,3 +211,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .player .note { max-width: 960px; margin: 1rem auto; color: var(--sand); }
 .player .note a { color: var(--cream); }
 body.playing { overflow: hidden; }
+
+/* illustrations */
+.tile .art { width: 78%; height: auto; display: block; }
+.grid.one .tile .art { width: 42%; }
+/* fact cards */
+.fact { background: var(--deep-olive); color: var(--cream); padding: 1.2rem 1.3rem; max-width: 760px; margin-bottom: 1rem; box-shadow: 6px 6px 0 var(--ink); }
+.fact-num { font-family: var(--display); font-size: clamp(2.8rem, 10vw, 4.5rem); line-height: 1; margin: 0 0 .4rem; color: var(--sand); text-transform: uppercase; }
+.fact-text { font-size: 1.1rem; margin: 0 0 .7rem; }
+.fact-src { color: var(--sand); font-size: .85rem; font-style: italic; display: inline-block; min-height: 44px; padding-top: .6rem; }
+.facts .fact:nth-child(3n+2) { background: var(--clay); color: var(--charcoal); }
+.facts .fact:nth-child(3n+2) .fact-num, .facts .fact:nth-child(3n+2) .fact-src { color: var(--charcoal); }
+.facts .fact:nth-child(3n) { background: var(--charcoal); }
