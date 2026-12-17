@@ -3,147 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14365c">
-<title>Dad's Daily Plan</title>
+<meta name="theme-color" content="#f7f6f1">
+<title>Dad's Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <h1 id="greeting">Good morning, Dad</h1>
-  <p id="today-date" class="date"></p>
-</header>
+<div class="frame">
+  <header class="top">
+    <span class="brand">Dad's Daily</span>
+    <nav class="nav" aria-label="Sections">
+      <button data-page="today" aria-current="page">Today</button>
+      <button data-page="workouts">Workouts</button>
+      <button data-page="food">Food</button>
+      <button data-page="progress">Progress</button>
+      <button data-page="help">Helper</button>
+    </nav>
+    <span class="date" id="today-date"></span>
+  </header>
 
-<main>
-  <!-- TODAY -->
-  <section id="page-today" class="page active" aria-labelledby="tab-today">
-    <div class="card hero">
-      <p class="big-num"><span id="done-count">0</span> of <span id="total-count">6</span></p>
-      <p>goals done today</p>
-      <div class="bar"><div id="done-bar"></div></div>
-      <p id="cheer" class="cheer"></p>
-    </div>
-    <ul id="goal-list" class="goals"></ul>
-    <p class="small">Tap a goal to check it off. Tap again to undo.</p>
-  </section>
+  <main>
+    <!-- TODAY -->
+    <section id="page-today" class="page active">
+      <h1 class="headline" id="greeting">Good morning, Dad</h1>
+      <p class="lede"><span id="done-count">0</span> of <span id="total-count">6</span> done today. <em id="cheer"></em></p>
+      <div class="grid" id="goal-grid"></div>
+      <p class="note">Tap a card to check it off. Tap again to undo. Four or more is a good day.</p>
 
-  <!-- MOVE -->
-  <section id="page-move" class="page" aria-labelledby="tab-move">
-    <h2>Move</h2>
-    <div class="card warn">
-      <strong>Safety first:</strong> do standing moves next to a sturdy counter or chair. Use the treadmill safety clip. Stop if you feel dizzy, short of breath, or have chest pain.
-    </div>
+      <h2 class="label">Today's workout</h2>
+      <div class="grid one" id="today-workout"></div>
+    </section>
 
-    <h3>Today's walk</h3>
-    <div class="card">
-      <p>Week <span id="walk-week">1</span> goal: <strong><span id="walk-mins">10</span> minutes</strong></p>
-      <p class="small">Outside or on the treadmill. Take big steps and swing your arms. Go at a pace where you can still talk.</p>
-      <div class="timer" data-mins="10" id="walk-timer">
-        <p class="clock">10:00</p>
+    <!-- WORKOUTS -->
+    <section id="page-workouts" class="page">
+      <div id="workout-list">
+        <h1 class="headline">Workouts</h1>
+        <p class="lede">Short and easy. Do one a day. <em>Each one takes 10 to 15 minutes.</em></p>
+        <div class="safety">Stand next to a counter or sturdy chair for standing moves. Wear the treadmill safety clip. Stop if you feel dizzy, short of breath, or have chest pain.</div>
+        <div class="grid" id="workout-grid"></div>
+      </div>
+      <div id="workout-detail" hidden></div>
+    </section>
+
+    <!-- FOOD -->
+    <section id="page-food" class="page">
+      <h1 class="headline">Food</h1>
+      <p class="lede">Foods Dad likes, so it's easy to pick what to make. <em>Sweets stay. Just smaller ones.</em></p>
+
+      <h2 class="label">Foods Dad likes</h2>
+      <form id="food-form" class="add-form" autocomplete="off">
+        <label for="food-name">Add a food he likes</label>
+        <input id="food-name" type="text" maxlength="60" placeholder="e.g. Meatloaf, chili, eggs and bacon" required>
         <div class="row">
-          <button class="btn go" data-act="start">Start</button>
-          <button class="btn" data-act="reset">Reset</button>
+          <select id="food-type" aria-label="Meal">
+            <option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option><option>Sweet</option>
+          </select>
+          <button class="btn dark" type="submit">Add</button>
         </div>
-      </div>
+      </form>
       <div class="row">
-        <button class="btn small-btn" id="walk-down">Easier week</button>
-        <button class="btn small-btn" id="walk-up">Harder week</button>
+        <button class="btn" id="pick-food">Pick one for me</button>
+        <button class="btn" id="share-foods">Copy link for Dad's phone</button>
       </div>
-    </div>
+      <p class="note" id="food-msg" role="status"></p>
+      <div class="grid" id="food-grid"></div>
 
-    <h3>Daily movement (about 15 minutes)</h3>
-    <p class="small">Do these in order. Each one has its own timer. Think BIG: big steps, big arm swings, big voice.</p>
-    <div id="exercise-list"></div>
-  </section>
+      <h2 class="label">Sweet swaps</h2>
+      <div class="grid" id="swap-grid"></div>
+    </section>
 
-  <!-- FOOD -->
-  <section id="page-food" class="page" aria-labelledby="tab-food">
-    <h2>Food</h2>
-    <p>No one is taking the sweets away. The trick is <strong>smaller, smarter sweets</strong> and more protein so you stay full.</p>
+    <!-- PROGRESS -->
+    <section id="page-progress" class="page">
+      <h1 class="headline">Progress</h1>
+      <p class="lede"><span id="streak">0</span> day streak. <em>Days with four or more goals done.</em></p>
+      <div class="week" id="week-grid"></div>
 
-    <h3>Sweet swaps</h3>
-    <div id="swap-list"></div>
-
-    <h3>Easy meals (no salad required)</h3>
-    <div id="meal-list"></div>
-
-    <h3>Simple rules</h3>
-    <div class="card">
-      <ul class="plain">
-        <li>Eat dessert <strong>after</strong> a meal, not as the meal.</li>
-        <li>Put sweets in a bowl. Don't eat from the bag or box.</li>
-        <li>Drink a big glass of water before reaching for a snack.</li>
-        <li>Swap soda and sweet tea for diet versions or flavored sparkling water.</li>
-        <li>Fruit doesn't count as "vegetables". If you like any of it in a smoothie or with peanut butter, great. If not, that's fine.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PROGRESS -->
-  <section id="page-progress" class="page" aria-labelledby="tab-progress">
-    <h2>Progress</h2>
-    <div class="card hero">
-      <p class="big-num"><span id="streak">0</span></p>
-      <p>day streak (days with 4 or more goals)</p>
-    </div>
-    <h3>Last 7 days</h3>
-    <div id="week-grid" class="week"></div>
-
-    <h3>Weight</h3>
-    <div class="card">
-      <label for="weight-input">Today's weight (pounds)</label>
+      <h2 class="label">Weekly weigh-in</h2>
       <div class="row">
-        <input id="weight-input" type="number" inputmode="decimal" min="50" max="600" step="0.1">
-        <button class="btn go" id="weight-save">Save</button>
+        <input id="weight-input" type="number" inputmode="decimal" min="50" max="600" step="0.1" aria-label="Weight in pounds" placeholder="Pounds">
+        <button class="btn dark" id="weight-save">Save</button>
       </div>
-      <p id="weight-summary" class="small"></p>
-      <ul id="weight-log" class="plain log"></ul>
-    </div>
-    <p class="small">Weigh once a week, same day, same time, before breakfast. Losing 1 pound a week is a great pace.</p>
-  </section>
+      <p class="note" id="weight-summary"></p>
+      <ul class="list" id="weight-log"></ul>
+      <p class="note">Same day each week, before breakfast. About a pound a week is a great pace.</p>
+    </section>
 
-  <!-- HELPER -->
-  <section id="page-help" class="page" aria-labelledby="tab-help">
-    <h2>Helper</h2>
-    <p>For family, and for the next doctor visit. This site gives general ideas, not medical advice. Check with Dad's doctor before starting new exercise.</p>
-
-    <h3>Questions to ask the doctor</h3>
-    <div class="card">
-      <ul class="plain checks" id="doc-questions"></ul>
+    <!-- HELPER -->
+    <section id="page-help" class="page">
+      <h1 class="headline">Helper</h1>
+      <p class="lede">For the next doctor visit. <em>General ideas only, not medical advice.</em></p>
+      <h2 class="label">Questions for the doctor</h2>
+      <ul class="list checks" id="doc-questions"></ul>
       <label for="doc-note">Other things to bring up</label>
-      <textarea id="doc-note" rows="4" placeholder="Write anything you've noticed: falls, stiffness, sleep, mood..."></textarea>
-      <button class="btn" id="print-btn">Print this page</button>
-    </div>
+      <textarea id="doc-note" rows="4" placeholder="Falls, stiffness, sleep, mood..."></textarea>
+      <div class="row"><button class="btn" id="print-btn">Print</button></div>
 
-    <h3>How to help</h3>
-    <div class="card">
-      <ul class="plain">
-        <li>Walk with him when you can. Company makes it easier to start.</li>
-        <li>Keep a small treat he likes in the house, in single portions.</li>
-        <li>Clear tripping hazards: loose rugs, cords, clutter on floors.</li>
-        <li>Praise the streak, not the scale.</li>
-      </ul>
-    </div>
-
-    <h3>Settings</h3>
-    <div class="card">
-      <label for="name-input">Name shown at the top</label>
+      <h2 class="label">Settings</h2>
+      <label for="name-input">Name at the top</label>
       <div class="row">
         <input id="name-input" type="text" maxlength="30">
         <button class="btn" id="name-save">Save</button>
       </div>
-      <button class="btn danger" id="reset-all">Clear all saved data</button>
+      <div class="row"><button class="btn danger" id="reset-all">Clear all saved data</button></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="wordmark" aria-hidden="true">DAD'S DAILY</p>
+    <div class="foot-row">
+      <span>Not medical advice</span>
+      <span>Check with the doctor first</span>
+      <span>Saved on this device</span>
     </div>
-  </section>
-</main>
-
-<nav class="tabs" role="tablist">
-  <button role="tab" id="tab-today" data-page="today" aria-selected="true"><span aria-hidden="true">✅</span>Today</button>
-  <button role="tab" id="tab-move" data-page="move"><span aria-hidden="true">🚶</span>Move</button>
-  <button role="tab" id="tab-food" data-page="food"><span aria-hidden="true">🍪</span>Food</button>
-  <button role="tab" id="tab-progress" data-page="progress"><span aria-hidden="true">📈</span>Progress</button>
-  <button role="tab" id="tab-help" data-page="help"><span aria-hidden="true">💬</span>Helper</button>
-</nav>
-
+  </footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
